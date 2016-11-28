@@ -21,6 +21,6 @@ PreferenceCenter --> MarketingCloudDataExtensions : Customer Data & Preference U
 MarketingCloudDataExtensions --> SalesCloud : Preference Updates;
 MarketingCloudDataExtensions --> UnsubscribeFTP : Unhandled Unsubscribes;
 UnsubscribeFTP --> MuleESB : Unhandled Unsubscribes;
-AdhocCampaigns --> SalesCloud : Newsletter Subs;
+AdhocCampaigns --> SalesCloud : Newsletter Subs, Competition Entries;
 @enduml
 )
