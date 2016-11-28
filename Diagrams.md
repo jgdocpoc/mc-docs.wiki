@@ -7,7 +7,7 @@ BrandWebsites : Brochure Requests;
 BrandWebsites : Customer Enquiries;
 EnquiryRouter --> CloserFCL : Brochure Req;
 EnquiryRouter --> CloserFCL : Customer Enq;
-EnquiryRouter --> MarketingCloud : Newsletter Req;
+EnquiryRouter --> MarketingCloudLists : Newsletter Req;
 EnquiryRouter --> RegionalMarketing : Customer Enq;
 MuleESB --> SalesCloud : All Passengers, Indirect Bookings;
 SalesCloud : Customer Data;
