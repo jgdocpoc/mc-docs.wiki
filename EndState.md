@@ -17,7 +17,7 @@ SalesCloud --> RegionalMarketing : Brochure Req;
 OnlineBookings --> Starship : Customer Bookings;
 Starship -> MuleESB: All Customer Data;
 Starship : Transactional Booking Data;
-PreferenceCenter --> MarketingCloud : Customer Data & Preference Updates;
+PreferenceCenter --> MarketingCloudDataExtensions : Customer Data & Preference Updates;
 MarketingCloudDataExtensions --> SalesCloud : Preference Updates;
 MarketingCloudDataExtensions --> UnsubscribeFTP : Unhandled Unsubscribes;
 UnsubscribeFTP --> MuleESB : Unhandled Unsubscribes;
