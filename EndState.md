@@ -5,7 +5,7 @@ BrandWebsites --> EnquiryRouter : Enquiries, Competition Entries;
 EnquiryRouter --> MuleESB : Enquiries, Competition Entries;
 MuleESB --> CloserFCL : Brochure Req;
 MuleESB --> CloserFCL : Customer Enq;
-MuleESB --> SalesCloud : All Customer Data;
+MuleESB --> SalesCloud : All Passengers And Bookings;
 SalesCloud --> MarketingCloudDataExtensions : Customer Data & Preferences;
 SalesCloud : Customer Data;
 SalesCloud : Customer Booking Data;
