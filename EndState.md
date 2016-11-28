@@ -19,7 +19,7 @@ Starship -> MuleESB: All Customer Data;
 Starship : Transactional Booking Data;
 PreferenceCenter --> MarketingCloud : Customer Data & Preference Updates;
 MarketingCloudDataExtensions --> SalesCloud : Preference Updates;
-MarketingCloudDataExtensions --> UnsubscribeFTP : Unmatched Unsub;
+MarketingCloudDataExtensions --> UnsubscribeFTP : Unhandled Unsubscribes;
 UnsubscribeFTP --> MuleESB : Process Unmatched Unsub;
 AdhocCampaigns --> SalesCloud : Newsletter Subs;
 @enduml
