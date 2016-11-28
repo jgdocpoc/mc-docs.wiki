@@ -2,7 +2,7 @@
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 BrandWebsites --> EnquiryRouter : Enquiries, Competition Entries;
-EnquiryRouter --> MuleESB : All Enquiries, Competition Entries;
+EnquiryRouter --> MuleESB : Enquiries, Competition Entries;
 MuleESB --> CloserFCL : Brochure Req;
 MuleESB --> CloserFCL : Customer Enq;
 MuleESB --> SalesCloud : All Customer Data;
