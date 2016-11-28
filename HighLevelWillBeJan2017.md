@@ -1,8 +1,6 @@
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 BrandWebsites --> EnquiryRouter : All Enquiries;
-BrandWebsites : Customer Enquiries;
-BrandWebsites : Competition Entries;
 EnquiryRouter --> MuleESB : Newsletter Subs, Competition Entries;
 EnquiryRouter --> CloserFCL : Customer Enq;
 EnquiryRouter --> RegionalMarketing : Customer Enq;
