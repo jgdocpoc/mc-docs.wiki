@@ -11,7 +11,6 @@ MuleESB --> SalesCloud : All Customer Data;
 SalesCloud --> MarketingCloudDataExtensions : Customer Data & Preferences;
 SalesCloud : Customer Data;
 SalesCloud : Customer Preferences;
-MarketingCloudDataExtensions --> [*];
 OnlineBookings --> Starship : Customer Bookings;
 Starship -> MuleESB: All Customer Data;
 Starship : Booking Data;
