@@ -19,6 +19,7 @@ MarketingCloudLists : Legacy Subscriptions;
 MarketingCloudLists --> UnsubscribeFTP : Unsubscribes From Legacy Data;
 MarketingCloudDataExtensions --> SalesCloud : Customer Data & Preference Updates;
 MarketingCloudDataExtensions --> UnsubscribeFTP : Unsubscribe Email Replies;
+MarketingCloudDataExtensions --> [*];
 UnsubscribeFTP --> MuleESB : Process Unmatched Unsub;
 BrandWebsites --> BrochureExtract : Brochure Req;
 BrochureExtract --> RegionalMarketing : Brochure Req;
