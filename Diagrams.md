@@ -18,6 +18,6 @@ Starship -> MuleESB: All Passengers, Indirect Bookings;
 Starship : Booking Data;
 BrandWebsites --> BrochureExtract : Brochure Req;
 BrochureExtract --> RegionalMarketing : Brochure Req;
-AdhocCampaigns --> MarketingCloud : Newsletter Subs;
+AdhocCampaigns --> MarketingCloudLists : Newsletter Subs;
 @enduml
 )
