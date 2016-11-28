@@ -3,7 +3,7 @@
 BrandWebsites --> EnquiryRouter : All Enquiries;
 BrandWebsites : Brochure Requests;
 BrandWebsites : Customer Enquiries;
-EnquiryRouter --> MuleESB : Newsletter Subs;
+EnquiryRouter --> MuleESB : Newsletter Subs, Competition Entries;
 EnquiryRouter --> CloserFCL : Brochure Req;
 EnquiryRouter --> CloserFCL : Customer Enq;
 EnquiryRouter --> RegionalMarketing : Customer Enq;
