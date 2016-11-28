@@ -1,9 +1,7 @@
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 BrandWebsites --> EnquiryRouter : All Enquiries;
-BrandWebsites : Brochure Requests;
 BrandWebsites : Customer Enquiries;
-EnquiryRouter --> CloserFCL : Brochure Req;
 EnquiryRouter --> CloserFCL : Customer Enq;
 EnquiryRouter --> MarketingCloudLists : Newsletter Req;
 EnquiryRouter --> RegionalMarketing : Customer Enq;
@@ -14,8 +12,6 @@ MarketingCloudLists : Customer Preferences;
 OnlineBookings --> Starship : Customer Bookings;
 Starship -> MuleESB: All Passengers, Indirect Bookings;
 Starship : Booking Data;
-BrandWebsites --> BrochureExtract : Brochure Req;
-BrochureExtract --> RegionalMarketing : Brochure Req;
 AdhocCampaigns --> MarketingCloudLists : Newsletter Subs;
 @enduml
 )
