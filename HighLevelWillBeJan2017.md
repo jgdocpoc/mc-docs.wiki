@@ -15,7 +15,7 @@ OnlineBookings --> Starship : Customer Bookings;
 Starship -> MuleESB: All Customer Data;
 Starship : Booking Data;
 PreferenceCenter --> MarketingCloudDataExtensions : Customer Data & Preference Updates;
-LegacyPreferenceCenter --> MarketingCloudLists : Unsubscribes From Old Emails;
+LegacyPreferenceCenter --> MarketingCloudLists : Customer Data & Preference Updates;
 MarketingCloudLists : Legacy Subscriptions;
 MarketingCloudLists --> UnsubscribeFTP : Unsubscribes From Legacy Data;
 MarketingCloudDataExtensions --> SalesCloud : Customer Data & Preference Updates;
