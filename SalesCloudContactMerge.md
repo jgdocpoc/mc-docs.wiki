@@ -1,17 +1,19 @@
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 boundary ContactUpsert;
-participant DupeBlocker_DemandTools;
+participant DupeBlockerOrDemandTools;
 participant SalesCloud;
 participant EnterpriseIdMapper;
 participant MarketingCloud;
-ContactUpsert -> DupeBlocker_DemandTools;
+ContactUpsert -> DupeBlockerOrDemandTools;
 ...;
-DupeBlocker_DemandTools ->> SalesCloud : Merge (update survivor, delete victim);
+DupeBlockerOrDemandTools ->> SalesCloud : Merge (update survivor, delete victim);
 activate SalesCloud;
+group Contact Trigger;
 SalesCloud -> SalesCloud : Record Merge History;
 SalesCloud -> SalesCloud : Merge Preferences;
 SalesCloud -> SalesCloud : Replicate Preferences For Email Address;
+end;
 deactivate SalesCloud;
 ...;
 EnterpriseIdMapper -> SalesCloud : Poll For Merges;
