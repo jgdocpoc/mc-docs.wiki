@@ -12,7 +12,7 @@ activate Mule;
 alt Source ID and Salesforce ID Provided;
 Mule -> EnterpriseIdMapper;
 activate EnterpriseIdMapper;
-note right Map Source ID to Salesforce ID;
+note right : Map Source ID to Salesforce ID;
 deactivate EnterpriseIdMapper;
 end;
 Mule -> Mule;
