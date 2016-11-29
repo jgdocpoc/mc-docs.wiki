@@ -3,6 +3,7 @@
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 boundary ContactUpsert;
+...;
 participant DupeBlockerOrDemandTools;
 participant SalesCloud;
 participant EnterpriseIdMapper;
@@ -30,6 +31,7 @@ deactivate EnterpriseIdMapper;
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 boundary ContactUpsert;
+...;
 participant DupeBlockerOrDemandTools;
 participant SalesCloud;
 participant EnterpriseIdMapper;
