@@ -6,6 +6,7 @@ participant StarshipCore;
 participant Mule;
 participant EnterpriseIdMapper;
 participant SalesCloud;
+boundary DupeBlocker;
 ContactUpsert ->> StarshipCore;
 StarshipCore ->> Mule : Canonical Customer;
 activate Mule;
@@ -21,6 +22,6 @@ Mule -> EnterpriseIdMapper : Create New Mapping;
 end;
 deactivate Mule;
 ...;
-DupeBlocker -> Mule : Deduplicate;
+Mule ->> DupeBlocker : Deduplicate;
 @enduml
 )
