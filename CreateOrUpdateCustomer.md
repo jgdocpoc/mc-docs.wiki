@@ -11,10 +11,13 @@ StarshipCore ->> Mule : Canonical Customer;
 activate Mule;
 Mule -> EnterpriseIdMapper : Find Existing Mapping;
 activate EnterpriseIdMapper;
-EnterpriseIdMapper -> Mule : Return Salesforce ID; 
+EnterpriseIdMapper --> Mule : Return Salesforce ID; 
 deactivate EnterpriseIdMapper;
 Mule -> Mule : Transform To SF Structure;
 Mule -> SalesCloud : Upsert Contact;
+SalesCloud --> Mule : Return New ID;
+alt Contact Is New;
+end;
 deactivate Mule;
 @enduml
 )
