@@ -9,10 +9,10 @@ participant SalesCloud;
 ContactUpsert ->> StarshipCore;
 StarshipCore ->> Mule : Canonical Customer;
 activate Mule;
-Mule -> EnterpriseIdMapper;
+Mule -> EnterpriseIdMapper : Find Existing Mapping;
 activate EnterpriseIdMapper;
-note right : Map Source ID to Salesforce ID;
 deactivate EnterpriseIdMapper;
+EnterpriseIdMapper -> Mule : Return Salesforce ID; 
 Mule -> Mule;
 deactivate Mule;
 @enduml
