@@ -20,5 +20,7 @@ group If New Contact;
 Mule -> EnterpriseIdMapper : Create New Mapping;
 end;
 deactivate Mule;
+...;
+DupeBlocker -> Mule : Deduplicate;
 @enduml
 )
