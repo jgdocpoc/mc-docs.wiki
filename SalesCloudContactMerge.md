@@ -5,7 +5,7 @@ participant DupeBlockerOrDemandTools;
 participant SalesCloud;
 participant EnterpriseIdMapper;
 participant MarketingCloud;
-ContactUpsert -> DupeBlockerOrDemandTools;
+ContactUpsert ->> DupeBlockerOrDemandTools;
 ...;
 DupeBlockerOrDemandTools ->> SalesCloud : Merge (update survivor, delete victim);
 activate SalesCloud;
