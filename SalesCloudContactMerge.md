@@ -9,7 +9,6 @@ ContactUpsert -> DupeBlocker;
 ...;
 DupeBlocker ->> SalesCloud : Merge (update survivor, delete victim);
 EnterpriseIdMap -> SalesCloud : Replicate Merges;
-...;
 activate SalesCloud;
 SalesCloud -> SalesCloud : Record Merge History;
 SalesCloud -> SalesCloud : Merge Preferences;
