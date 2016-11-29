@@ -9,6 +9,9 @@ participant SalesCloud;
 ContactUpsert ->> StarshipCore;
 StarshipCore ->> Mule : Canonical Customer;
 activate Mule;
+alt Salesforce ID Provided;
+Mule -> EnterpriseIdMapper;
+end;
 Mule -> Mule;
 deactivate Mule;
 @enduml
