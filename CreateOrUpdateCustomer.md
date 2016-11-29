@@ -7,7 +7,7 @@ participant Mule;
 participant EnterpriseIdMapper;
 participant SalesCloud;
 ContactUpsert ->> StarshipCore;
-...;
 StarshipCore ->> Mule : Replicate New or Updated Contacts;
+...;
 @enduml
 )
