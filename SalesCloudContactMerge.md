@@ -1,7 +1,7 @@
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 boundary ContactUpsert;
-participant DupeBlocker;
+participant "DupeBlocker DemandTools";
 participant SalesCloud;
 participant EnterpriseIdMapper;
 participant MarketingCloud;
