@@ -3,7 +3,7 @@
 boundary ContactUpsert;
 participant DupeBlocker;
 participant SalesCloud;
-participant EnterpriseIdMap;
+participant EnterpriseIdMapper;
 participant MarketingCloud;
 ContactUpsert -> DupeBlocker;
 ...;
@@ -14,7 +14,7 @@ SalesCloud -> SalesCloud : Merge Preferences;
 SalesCloud -> SalesCloud : Replicate Preferences For Email Address;
 deactivate SalesCloud;
 ...;
-EnterpriseIdMap -> SalesCloud : Poll For Merges;
+EnterpriseIdMapper -> SalesCloud : Poll For Merges;
 activate EnterpriseIdMapper;
 SalesCloud --> EnterpriseIdMapper;
 deactivate EnterpriseIdMapper;
