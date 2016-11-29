@@ -15,9 +15,9 @@ SalesCloud -> SalesCloud : Replicate Preferences For Email Address;
 deactivate SalesCloud;
 ...;
 EnterpriseIdMap -> SalesCloud : Poll For Merges;
-activate EnterpriseIdMap;
-SalesCloud --> EnterpriseIdMap;
-deactivate EnterpriseIdMap;
+activate EnterpriseIdMapper;
+SalesCloud --> EnterpriseIdMapper;
+deactivate EnterpriseIdMapper;
 ...;
 SalesCloud ->> MarketingCloud : Replicate Changes;
 @enduml
