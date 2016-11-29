@@ -16,7 +16,7 @@ deactivate EnterpriseIdMapper;
 Mule -> Mule : Transform To SF Structure;
 Mule -> SalesCloud : Upsert Contact;
 SalesCloud --> Mule : Return New ID;
-alt Contact Is New;
+group If New Contact;
 Mule -> EnterpriseIdMapper : Create New Mapping;
 end;
 deactivate Mule;
