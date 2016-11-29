@@ -3,7 +3,7 @@
 boundary ContactUpsert;
 participant DupeBlocker;
 participant SalesCloud;
-participatn MarketingCloud;
+participant MarketingCloud;
 ContactUpsert -> DupeBlocker;
 DupeBlocker --> SalesCloud : Merge (update survivor, delete victim);
 SalesCloud --> MarketingCloud : Replicate Changes;
