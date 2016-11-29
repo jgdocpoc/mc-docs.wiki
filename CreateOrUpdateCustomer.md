@@ -13,6 +13,8 @@ Mule -> EnterpriseIdMapper : Find Existing Mapping;
 activate EnterpriseIdMapper;
 EnterpriseIdMapper -> Mule : Return Salesforce ID; 
 deactivate EnterpriseIdMapper;
+Mule -> Mule : Transform To SF Structure;
+Mule -> SalesCloud : Upsert Contact;
 deactivate Mule;
 @enduml
 )
