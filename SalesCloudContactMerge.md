@@ -16,7 +16,7 @@ deactivate SalesCloud;
 ...;
 EnterpriseIdMapper -> SalesCloud : Poll For Merges;
 activate EnterpriseIdMapper;
-note left of EnterpriseIdMapper : Replicate Preferences;
+note left of EnterpriseIdMapper : Replicate Merges;
 SalesCloud --> EnterpriseIdMapper;
 deactivate EnterpriseIdMapper;
 ...;
