@@ -7,6 +7,7 @@ participant MarketingCloud;
 ContactUpsert -> DupeBlocker;
 ...;
 DupeBlocker ->> SalesCloud : Merge (update survivor, delete victim);
+...;
 SalesCloud ->> MarketingCloud : Replicate Changes;
 @enduml
 )
