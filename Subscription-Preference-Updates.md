@@ -31,6 +31,19 @@ FTPFile -> FTPUnsubscribes;
 @enduml
 )
 
+## FTP Unsubscribes
+![Alt text](http://g.gravizo.com/svg?
+@startuml;
+boundary FTPFile;
+participant Mule;
+participant SalesCloud;
+boundary SFSubscriptionUpdate;
+FTPFile -> Mule : Daily Download;
+Mule -> SalesCloud : Custom API;
+SalesCloud -> SFSubscriptionUpdate;
+@enduml
+)
+
 ##SalesForce subscription update
 
 ![Alt text](http://g.gravizo.com/svg?
