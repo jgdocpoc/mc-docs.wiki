@@ -26,7 +26,5 @@ active SalesCloud;
 MarketingCloud -> SalesCloud : Poll for changed contacts;
 deactivate SalesCloud;
 SalesCloud ->> MarketingCloud : Use connector to push updates;
-...;
-SalesCloud ->> SubscriptionUpdate;
 @enduml
 )
