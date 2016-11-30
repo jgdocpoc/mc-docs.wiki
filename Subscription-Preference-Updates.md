@@ -10,18 +10,18 @@ boundary SubscriptionUpdate;
 EmailRecipient -> PreferenceCenter;
 PreferenceCenter -> MCDataExtensions;
 MCDataExtensions-> SalesCloud: Replicate;
-SalesCloud ->> SubscriptionUpdate;
+SalesCloud ->> SFSubscriptionUpdate;
 @enduml
 )
 
-##Subscription update
+##SalesForce subscription update
 
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
-boundary SubscriptionUpdate;
+boundary SFSubscriptionUpdate;
 participant SalesCloud;
 participant MarketingCloud;
-SubscriptionUpdate-> SalesCloud : Save updated preferences;
+SFSubscriptionUpdate -> SalesCloud : Save updated preferences;
 activate SalesCloud;
 SalesCloud -> SalesCloud : Propagate preferences to duplicate email addresses;
 deactivate SalesCloud;
