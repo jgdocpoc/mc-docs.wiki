@@ -4,12 +4,12 @@
 @startuml;
 actor EmailRecipient;
 participant PreferenceCenter;
-participant MarketingCloudDataExtensions;
+participant MCDataExtensions;
 participant SalesCloud;
 boundary SubscriptionUpdate;
 EmailRecipient -> PreferenceCenter;
-PreferenceCenter -> MarketingCloudDataExtensions;
-MarketingCloudDataExtensions -> SalesCloud: Replicate;
+PreferenceCenter -> MCDataExtensions;
+MCDataExtensions-> SalesCloud: Replicate;
 ...;
 SalesCloud ->> SubscriptionUpdate;
 @enduml
