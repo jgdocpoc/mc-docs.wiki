@@ -24,7 +24,10 @@ participant FTPFile;
 boundary FTPUnsubscribes;
 EmailRecipient -> LegacyPreferenceCenter;
 LegacyPreferenceCenter-> MCLists;
-MCLists -> FTPUnsubscribes;
+...;
+MCLists -> FTPFile;
+...;
+FTPFile -> FTPUnsubscribes;
 @enduml
 )
 
