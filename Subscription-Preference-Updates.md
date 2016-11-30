@@ -29,6 +29,22 @@ FTPFile -> FTPUnsubscribes;
 @enduml
 )
 
+## User unsubscribes by "Unsubscribe" email
+
+![Alt text](http://g.gravizo.com/svg?
+@startuml;
+actor EmailRecipient;
+participant MCDataExtensions;
+participant FTPFile;
+boundary FTPUnsubscribes;
+EmailRecipient -->  MCDataExtensions;
+...;
+MCDataExtensions -> FTPFile;
+...;
+FTPFile -> FTPUnsubscribes;
+@enduml
+)
+
 ## FTP Unsubscribes
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
