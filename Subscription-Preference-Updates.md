@@ -13,3 +13,20 @@ MarketingCloud -> SalesCloud: Use connector to push updates;
 SalesCloud ->> SubscriptionUpdate;
 @enduml
 )
+
+##Subscription update
+
+![Alt text](http://g.gravizo.com/svg?
+@startuml;
+boundary SubscriptionUpdate;
+participant MarketingCloud;
+participant SalesCloud;
+SubscriptionUpdate-> SalesCloud : Save updated preferences;
+active SalesCloud;
+MarketingCloud -> SalesCloud : Poll for changed contacts;
+deactivate SalesCloud;
+SalesCloud ->> MarketingCloud : Use connector to push updates;
+...;
+SalesCloud ->> SubscriptionUpdate;
+@enduml
+)
