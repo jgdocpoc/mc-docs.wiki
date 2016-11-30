@@ -10,7 +10,6 @@ boundary SubscriptionUpdate;
 EmailRecipient -> PreferenceCenter;
 PreferenceCenter -> MCDataExtensions;
 MCDataExtensions-> SalesCloud: Replicate;
-...;
 SalesCloud ->> SubscriptionUpdate;
 @enduml
 )
