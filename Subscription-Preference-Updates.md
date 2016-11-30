@@ -1,4 +1,4 @@
-##User edits details in new custom preference center
+##User edits details in new preference center
 
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
@@ -11,6 +11,20 @@ EmailRecipient -> PreferenceCenter;
 PreferenceCenter -> MCDataExtensions;
 MCDataExtensions-> SalesCloud: Replicate;
 SalesCloud ->> SFSubscriptionUpdate;
+@enduml
+)
+##User edits details in legacy preference center
+
+![Alt text](http://g.gravizo.com/svg?
+@startuml;
+actor EmailRecipient;
+participant LegacyPreferenceCenter;
+participant MCLists;
+participant FTPFile;
+boundary FTPUnsubscribes;
+EmailRecipient -> LegacyPreferenceCenter;
+LegacyPreferenceCenter-> MCLists;
+MCLists -> FTPUnsubscribes;
 @enduml
 )
 
