@@ -16,7 +16,7 @@ state SalesforceImportTools {;
  CSVFile --> MapToCustomerInteraction : Prepare Data Loader insert;
 };
 ActiveMQ;
-state MuleESB {
+state MuleESB {;
   ActiveMQ -> CanonicalDataModel : Transform to CDM Contact;
   CanonicalDataModel -> CustomerInteraction;
 };
