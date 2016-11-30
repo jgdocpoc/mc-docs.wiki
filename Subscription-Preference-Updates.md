@@ -26,9 +26,9 @@ activate SalesCloud;
 SalesCloud -> SalesCloud : Propagate preferences to duplicate email addresses;
 deactivate SalesCloud;
 ...;
-MarketingCloud -> SalesCloud : Poll for changed contacts;
+MarketingCloud -> SalesCloud : Poll for updated contacts;
 activate SalesCloud;
-SalesCloud ->> MarketingCloud : Use connector to push updates;
+SalesCloud --> MarketingCloud : Contact updates;
 deactivate SalesCloud;
 @enduml
 )
