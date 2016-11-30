@@ -1,14 +1,14 @@
 ## As is Nov 2016 AND will be Jan 2017
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
-boundary ContactUpsert;
+boundary NewOrChangedContact;
 participant StarshipCore;
 participant Mule;
 participant EnterpriseIdMapper;
 participant SalesCloud;
 participant DupeBlocker;
 boundary ContactMergeProcess;
-ContactUpsert ->> StarshipCore;
+NewOrChangedContact ->> StarshipCore;
 StarshipCore ->> Mule : Canonical Customer;
 activate Mule;
 Mule -> EnterpriseIdMapper : Find Existing Mapping;
