@@ -3,24 +3,27 @@
 @startuml
 [*] --> BrandWebsites;
 state BrandWebsites {;
-  CompetitionEntryForm --> EnquiryRouter : Pick up new entries;
+  EnquiryForm --> EnquiryRouter;
+  CompetitionEntryForm --> EnquiryRouter;
+  NewsletterSubscription --> EnquiryRouter;
+  BrochureRequest --> EnquiryRouter;
 };
 state AdHocCampaigns {;
-  OffsiteCompetitionEntry --> CampaignCSVFile : Enter competition offsite;
+  OffsiteDataEntry --> CSVFile;
 };
-state SalesforceDataLoader {;
- CampaignCSVFile --> MapToSFCompetitionEntry : Prepare Data Loader insert;
+state SalesforceImportTools {;
+ CSVFile --> MapToCustomerInteraction : Prepare Data Loader insert;
 };
 state MuleESB {;
   EnquiryRouter --> ActiveMQ;
   ActiveMQ -> CanonicalDataModel : Transform to CDM Contact;
-CanonicalDataModel -> SalesforceCompetitionEntry : Transform to SF competition entry;
+  CanonicalDataModel -> CustomerInteractionEntity;
 };
 state SalesForce {;
-  MapToSFCompetitionEntry --> CompetitionEntryEntity : Upload to an intermediate entity;
-  CompetitionEntryEntity --> Contact;  
-  CompetitionEntryEntity --> CampaignEntry;
-  SalesforceCompetitionEntry --> CompetitionEntryEntity : Write to salesforce via standard api;
+  MapToCustomerInteraction --> CustomerInteractionEntity : Upload to an intermediate entity;
+  CustomerInteraction --> CustomerInteractionEntity : Write to salesforce via standard api;
+  CustomerInteractionEntity--> Contact;  
+  CustomerInteractionEntity--> CampaignEntry;
 };
 @enduml
 )
