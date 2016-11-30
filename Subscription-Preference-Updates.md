@@ -38,7 +38,10 @@ participant SalesCloud;
 boundary SFSubscriptionUpdate;
 FTPFile -> Mule : Daily Download;
 Mule -> SalesCloud : Custom API;
+activate SalesCloud;
+SalesCloud -> SalesCloud : Update all instances of email address;
 SalesCloud -> SFSubscriptionUpdate;
+deactivate SalesCloud;
 @enduml
 )
 
