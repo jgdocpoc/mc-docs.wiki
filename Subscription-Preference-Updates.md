@@ -19,8 +19,8 @@ SalesCloud ->> SubscriptionUpdate;
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 boundary SubscriptionUpdate;
-participant MarketingCloud;
 participant SalesCloud;
+participant MarketingCloud;
 SubscriptionUpdate-> SalesCloud : Save updated preferences;
 activate SalesCloud;
 MarketingCloud -> SalesCloud : Poll for changed contacts;
