@@ -21,11 +21,11 @@ actor EmailRecipient;
 participant MCLists;
 participant FTPFile;
 boundary FTPUnsubscribes;
-EmailRecipient -->  MCLists;
+EmailRecipient -->>  MCLists;
 ...;
-MCLists -> FTPFile;
+MCLists ->> FTPFile;
 ...;
-FTPFile -> FTPUnsubscribes;
+FTPFile ->> FTPUnsubscribes;
 @enduml
 )
 
@@ -37,11 +37,11 @@ actor EmailRecipient;
 participant MCDataExtensions;
 participant FTPFile;
 boundary FTPUnsubscribes;
-EmailRecipient -->  MCDataExtensions;
+EmailRecipient -->>  MCDataExtensions;
 ...;
-MCDataExtensions -> FTPFile;
+MCDataExtensions ->> FTPFile;
 ...;
-FTPFile -> FTPUnsubscribes;
+FTPFile ->> FTPUnsubscribes;
 @enduml
 )
 
