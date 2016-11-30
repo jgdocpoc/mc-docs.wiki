@@ -28,7 +28,7 @@ deactivate SalesCloud;
 ...;
 MarketingCloud -> SalesCloud : Poll for updated contacts;
 activate SalesCloud;
-SalesCloud --> MarketingCloud : Contact updates;
+SalesCloud --> MarketingCloud;
 deactivate SalesCloud;
 @enduml
 )
