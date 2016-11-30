@@ -7,6 +7,7 @@ state BrandWebsites {;
   CompetitionEntryForm --> EnquiryRouter;
   NewsletterSubscription --> EnquiryRouter;
   BrochureRequest --> EnquiryRouter;
+EnquiryRouter --> ActiveMQ;
 };
 state AdHocCampaigns {;
   OffsiteDataEntry --> CSVFile;
@@ -14,7 +15,7 @@ state AdHocCampaigns {;
 state SalesforceImportTools {;
  CSVFile --> MapToCustomerInteraction : Prepare Data Loader insert;
 };
-EnquiryRouter --> ActiveMQ;
+ActiveMQ;
 state MuleESB {
   ActiveMQ -> CanonicalDataModel : Transform to CDM Contact;
   CanonicalDataModel -> CustomerInteraction;
