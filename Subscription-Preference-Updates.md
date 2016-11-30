@@ -6,7 +6,7 @@ actor EmailRecipient;
 participant PreferenceCenter;
 participant MCDataExtensions;
 participant SalesCloud;
-boundary SubscriptionUpdate;
+boundary SFSubscriptionUpdate;
 EmailRecipient -> PreferenceCenter;
 PreferenceCenter -> MCDataExtensions;
 MCDataExtensions-> SalesCloud: Replicate;
