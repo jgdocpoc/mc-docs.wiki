@@ -5,11 +5,11 @@ actor EmailRecipient;
 participant PreferenceCenter;
 participant MarketingCloud;
 participant SalesCloud;
-boundary SFSubscriptionUpdate;
+boundary SubscriptionUpdate;
 EmailRecipient -> PreferenceCenter: Update details in preference center;
 PreferenceCenter -> MarketingCloud: Save updated preferences;
 MarketingCloud -> SalesCloud: Use connector to push updates;
 ...;
-SalesCloud ->> SFSubscriptionUpdate;
+SalesCloud ->> SubscriptionUpdate;
 @enduml
 )
