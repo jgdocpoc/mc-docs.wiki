@@ -7,9 +7,9 @@ participant PreferenceCenter;
 participant MarketingCloudDataExtensions;
 participant SalesCloud;
 boundary SubscriptionUpdate;
-EmailRecipient -> PreferenceCenter: Update details in preference center;
-PreferenceCenter -> MarketingCloudDataExtensions: Save updated preferences;
-MarketingCloudDataExtensions -> SalesCloud;
+EmailRecipient -> PreferenceCenter;
+PreferenceCenter -> MarketingCloudDataExtensions;
+MarketingCloudDataExtensions -> SalesCloud: Replicate;
 ...;
 SalesCloud ->> SubscriptionUpdate;
 @enduml
