@@ -23,12 +23,12 @@ state MuleESB {;
   CanonicalContact -> SFCustomerInteraction;
 };
 state SalesForce {;
-  SalesforceImportTools --> CustomerInteractionEntity : Manual Upload;
-  SFCustomerInteraction --> CustomerInteractionEntity : Standard API;
-  CustomerInteractionEntity--> Contact;  
-  CustomerInteractionEntity--> CampaignEntry;
-  CustomerInteractionEntity--> Order;
-  CustomerInteractionEntity--> Activity;
+  SalesforceImportTools --> CustomerInteraction : Manual Upload;
+  SFCustomerInteraction --> CustomerInteraction : Standard API;
+  CustomerInteraction --> Contact;  
+  CustomerInteraction --> CampaignEntry;
+  CustomerInteraction --> Order;
+  CustomerInteraction --> Activity;
 };
 @enduml
 )
