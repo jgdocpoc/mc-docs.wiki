@@ -14,8 +14,9 @@ state AdHocCampaigns {;
 state SalesforceImportTools {;
  CSVFile --> MapToCustomerInteraction : Prepare Data Loader insert;
 };
+EnquiryRouter --> ActiveMQ;
 state MuleESB {;
-  EnquiryRouter --> ActiveMQ;
+
   ActiveMQ -> CanonicalDataModel : Transform to CDM Contact;
   CanonicalDataModel -> CustomerInteraction;
 };
