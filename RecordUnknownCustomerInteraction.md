@@ -17,7 +17,7 @@ state SalesforceImportTools {;
 state MuleESB {;
   EnquiryRouter --> ActiveMQ;
   ActiveMQ -> CanonicalDataModel : Transform to CDM Contact;
-  CanonicalDataModel -> CustomerInteractionEntity;
+  CanonicalDataModel -> CustomerInteraction;
 };
 state SalesForce {;
   MapToCustomerInteraction --> CustomerInteractionEntity : Upload to an intermediate entity;
