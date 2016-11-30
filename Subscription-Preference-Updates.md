@@ -8,8 +8,8 @@ participant MarketingCloudDataExtensions;
 participant SalesCloud;
 boundary SubscriptionUpdate;
 EmailRecipient -> PreferenceCenter: Update details in preference center;
-PreferenceCenter -> MarketingCloud: Save updated preferences;
-MarketingCloudDataExtensions -> SalesCloud: Use connector to push updates;
+PreferenceCenter -> MarketingCloudDataExtensions: Save updated preferences;
+MarketingCloudDataExtensions -> SalesCloud;
 ...;
 SalesCloud ->> SubscriptionUpdate;
 @enduml
