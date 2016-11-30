@@ -27,6 +27,8 @@ state SalesForce {;
   SFCustomerInteraction --> CustomerInteractionEntity : Standard API;
   CustomerInteractionEntity--> Contact;  
   CustomerInteractionEntity--> CampaignEntry;
+  CustomerInteractionEntity--> Order;
+  CustomerInteractionEntity--> Activity;
 };
 @enduml
 )
