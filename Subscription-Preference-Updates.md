@@ -22,9 +22,10 @@ boundary SubscriptionUpdate;
 participant SalesCloud;
 participant MarketingCloud;
 SubscriptionUpdate-> SalesCloud : Save updated preferences;
-activate SalesCloud;
+...;
 MarketingCloud -> SalesCloud : Poll for changed contacts;
-deactivate SalesCloud;
+activate SalesCloud;
 SalesCloud ->> MarketingCloud : Use connector to push updates;
+deactivate SalesCloud;
 @enduml
 )
