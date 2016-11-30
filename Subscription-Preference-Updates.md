@@ -6,11 +6,11 @@ actor EmailRecipient;
 participant PreferenceCenter;
 participant MCDataExtensions;
 participant SalesCloud;
-boundary SFSubscriptionUpdate;
+boundary SalesforceSubscriptionUpdate;
 EmailRecipient -> PreferenceCenter;
 PreferenceCenter -> MCDataExtensions;
 MCDataExtensions-> SalesCloud: Replicate;
-SalesCloud ->> SFSubscriptionUpdate;
+SalesCloud ->> SalesforceSubscriptionUpdate;
 @enduml
 )
 ##User unsubscribes from legacy lists
@@ -51,11 +51,11 @@ FTPFile -> FTPUnsubscribes;
 boundary FTPFile;
 participant Mule;
 participant SalesCloud;
-boundary SFSubscriptionUpdate;
+boundary SalesforceSubscriptionUpdate;
 FTPFile -> Mule : Daily Download;
 Mule -> SalesCloud : Custom API;
 activate SalesCloud;
-SalesCloud -> SFSubscriptionUpdate: Update all instances of email address;
+SalesCloud -> SalesforceSubscriptionUpdate: Update all instances of email address;
 deactivate SalesCloud;
 @enduml
 )
@@ -64,10 +64,10 @@ deactivate SalesCloud;
 
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
-boundary SFSubscriptionUpdate;
+boundary SalesforceSubscriptionUpdate;
 participant SalesCloud;
 participant MarketingCloud;
-SFSubscriptionUpdate -> SalesCloud : Save updated preferences;
+SalesforceSubscriptionUpdate -> SalesCloud : Save updated preferences;
 activate SalesCloud;
 SalesCloud -> SalesCloud : Propagate preferences to duplicate email addresses;
 deactivate SalesCloud;
