@@ -13,17 +13,15 @@ MCDataExtensions-> SalesCloud: Replicate;
 SalesCloud ->> SFSubscriptionUpdate;
 @enduml
 )
-##User edits details in legacy preference center
+##User unsubscribes from legacy lists
 
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 actor EmailRecipient;
-participant LegacyPreferenceCenter;
 participant MCLists;
 participant FTPFile;
 boundary FTPUnsubscribes;
-EmailRecipient -> LegacyPreferenceCenter;
-LegacyPreferenceCenter-> MCLists;
+EmailRecipient -->  MCLists;
 ...;
 MCLists -> FTPFile;
 ...;
