@@ -1,4 +1,4 @@
-There are several types of interactions with current and potential customers that do not result in a booking but should result in a record of that person's details being created, and also the details of their interaction where appropriate.  The focus for this project is on interactions that take place through the brand websites, or are recorded in an ad-hoc fashion by third parties and are manually uploaded.
+There are several types of interactions with current and potential customers that do not result in a booking but should result in a record of that person's details being recorded, and also the details of their interaction where appropriate.  The focus for this project is on interactions that take place through the brand websites, or are recorded in an ad-hoc fashion by third parties and are manually uploaded.
 
 These interactions can include:
 * Filling out an enquiry form
