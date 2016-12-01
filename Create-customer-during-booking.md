@@ -1,3 +1,8 @@
+When a booking is created through any source, the passengers on the booking are replicated through to Sales Cloud.  Using the same mechanism, any updates to a customer's details in the context of a booking are also replicated to Sales Cloud.
+
+This process remains unchanged at a high level for this project.  The additional capabilities are achieved by adding attributes representing subscription preferences to the customer data, allowing a passenger booking a trip to subscribe at the same time.
+
+
 ## As is Nov 2016 AND will be Jan 2017
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
