@@ -1,8 +1,8 @@
 
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
-BrandWebsites --> EnquiryRouter : All interaction types;
-EnquiryRouter --> MuleESB;
+BrandWebsites --> EnquiryRouter : All Interaction Types;
+EnquiryRouter --> MuleESB : All Interaction Types;
 MuleESB --> CloserFCL : Brochure Req;
 MuleESB --> CloserFCL : Customer Enq;
 MuleESB --> SalesCloud : Customers, Interactions and Bookings;
