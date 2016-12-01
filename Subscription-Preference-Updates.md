@@ -1,3 +1,30 @@
+
+
+##Sales Cloud subscription update
+
+When subscription preferences are updated in Sales Cloud, a couple of downstream processes are invoked.  All contacts with the same email address are updated with the new preferences; this is critical to honouring the subscription preference updates.  Also, the Marketing Cloud connector will replicate the new values to Marketing Cloud.
+
+The activity in this diagram is referred to by other diagrams later on the page.
+
+![Alt text](http://g.gravizo.com/svg?
+@startuml;
+boundary SalesforceSubscriptionUpdate;
+participant SalesCloud;
+participant MarketingCloud;
+SalesforceSubscriptionUpdate -> SalesCloud : Save updated preferences;
+activate SalesCloud;
+SalesCloud -> SalesCloud : Propagate preferences to duplicate email addresses;
+deactivate SalesCloud;
+...;
+MarketingCloud -> SalesCloud : Poll for updated contacts;
+activate SalesCloud;
+SalesCloud --> MarketingCloud;
+deactivate SalesCloud;
+@enduml
+)
+
+
+
 ##User edits details in new preference center
 
 ![Alt text](http://g.gravizo.com/svg?
@@ -56,25 +83,6 @@ FTPFile -> Mule : Daily Download;
 Mule -> SalesCloud : Custom API;
 activate SalesCloud;
 SalesCloud -> SalesforceSubscriptionUpdate: Update all instances of email address;
-deactivate SalesCloud;
-@enduml
-)
-
-##SalesForce subscription update
-
-![Alt text](http://g.gravizo.com/svg?
-@startuml;
-boundary SalesforceSubscriptionUpdate;
-participant SalesCloud;
-participant MarketingCloud;
-SalesforceSubscriptionUpdate -> SalesCloud : Save updated preferences;
-activate SalesCloud;
-SalesCloud -> SalesCloud : Propagate preferences to duplicate email addresses;
-deactivate SalesCloud;
-...;
-MarketingCloud -> SalesCloud : Poll for updated contacts;
-activate SalesCloud;
-SalesCloud --> MarketingCloud;
 deactivate SalesCloud;
 @enduml
 )
