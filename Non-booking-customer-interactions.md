@@ -10,6 +10,10 @@ These interactions can include:
 
 ## Will be Jan 2017
 
+The initial focus is on capturing:
+* Newsletter subscriptions from all sources
+* Competition entries
+
 ![Create Competition Entry](http://g.gravizo.com/svg?
 @startuml
 [*] --> BrandWebsites;
@@ -43,6 +47,10 @@ state SalesForce {;
 )
 
 ## End state
+
+The final state differs from the initial state in two significant ways:
+* The capture of more types of interactions is possible
+* Multiple interactions should be captured as a unit.  More documentation on this matter to come...
 
 ![Create Competition Entry](http://g.gravizo.com/svg?
 @startuml
