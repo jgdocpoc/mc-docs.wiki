@@ -10,7 +10,7 @@ SalesCloud : Customer Data;
 SalesCloud : Customer Preferences;
 SalesCloud : Competition Entries;
 OnlineBookings --> Starship : Customer Bookings;
-Starship -> MuleESB: All Customer Data;
+Starship -> MuleESB: All Passengers, Indirect Bookings;
 Starship : Booking Data;
 PreferenceCenter --> MarketingCloudDataExtensions : Customer Data & Preference Updates;
 LegacyPreferenceCenter --> MarketingCloudLists : Customer Data & Preference Updates;
