@@ -50,7 +50,7 @@ group Contact Trigger;
 SalesCloud -> SalesCloud : Record Merge History;
 SalesCloud -> SalesCloud : Merge Preferences;
 SalesCloud -> SalesCloud : Replicate Preferences For Email Address;
-SalesCloud -> MarketingCloud : Deactivate Deleted Subscriptions;
+SalesCloud -> MarketingCloud : Deactivate Subscriptions;
 end;
 deactivate SalesCloud;
 ...;
