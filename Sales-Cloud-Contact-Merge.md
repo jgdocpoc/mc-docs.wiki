@@ -29,7 +29,7 @@ deactivate EnterpriseIdMapper;
 
 ##Will be Jan 2017
 
-The replication of updates to Marketing Cloud will be covered by the Marketing Cloud Connector.  All other additional requirements are within the area represented as the "Contact Trigger" on this diagram.  They include:
+The replication of updates to Marketing Cloud is new functionality, but will be covered by the Marketing Cloud Connector as implemented by Amicus.  All other additional requirements are within the area represented as the "Contact Trigger" on this diagram.  They include:
 
 * The application of preference merging rules where they are too complex for DupeBlocker
 * The replication of preference updates to all Sales Cloud contact records with the same email address
