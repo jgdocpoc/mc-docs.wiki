@@ -17,7 +17,7 @@ LegacyPreferenceCenter --> MarketingCloudLists : Customer Data & Preference Upda
 MarketingCloudLists : Legacy Subscriptions;
 MarketingCloudLists --> UnsubscribeFTP : Unsubscribes From Legacy Data;
 MarketingCloudDataExtensions --> SalesCloud : Customer Data & Preference Updates;
-MarketingCloudDataExtensions --> UnsubscribeFTP : Unsubscribe Email Replies;
+MarketingCloudDataExtensions --> UnsubscribeFTP : Unhandled Unsubscribes;
 MarketingCloudDataExtensions --> [*];
 UnsubscribeFTP --> MuleESB : Unhandled Unsubscribes;
 AdhocCampaigns --> SalesCloud : Newsletter Subs, Competition Entries;
