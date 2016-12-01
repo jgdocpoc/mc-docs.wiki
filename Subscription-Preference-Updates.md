@@ -40,6 +40,27 @@ MCDataExtensions-> SalesCloud: Replicate;
 SalesCloud ->> SalesforceSubscriptionUpdate;
 @enduml
 )
+
+## FTP Unsubscribes
+
+Some unsubscribe requests will not be handled by the Marketing Cloud connector.  They will instead be included in a file which can be retrieved from an FTP server and its updates replicated to Sales Cloud.  This diagram describes the process from after the file is created on the FTP server.
+
+The activity in this diagram is referred to by other diagrams later on the page.
+
+![Alt text](http://g.gravizo.com/svg?
+@startuml;
+boundary FTPFile;
+participant Mule;
+participant SalesCloud;
+boundary SalesforceSubscriptionUpdate;
+FTPFile -> Mule : Daily Download;
+Mule -> SalesCloud : Custom API;
+activate SalesCloud;
+SalesCloud -> SalesforceSubscriptionUpdate: Update all instances of email address;
+deactivate SalesCloud;
+@enduml
+)
+
 ##User unsubscribes from legacy lists
 
 ![Alt text](http://g.gravizo.com/svg?
@@ -69,20 +90,5 @@ EmailRecipient -->>  MCDataExtensions;
 MCDataExtensions ->> FTPFile;
 ...;
 FTPFile ->> FTPUnsubscribes;
-@enduml
-)
-
-## FTP Unsubscribes
-![Alt text](http://g.gravizo.com/svg?
-@startuml;
-boundary FTPFile;
-participant Mule;
-participant SalesCloud;
-boundary SalesforceSubscriptionUpdate;
-FTPFile -> Mule : Daily Download;
-Mule -> SalesCloud : Custom API;
-activate SalesCloud;
-SalesCloud -> SalesforceSubscriptionUpdate: Update all instances of email address;
-deactivate SalesCloud;
 @enduml
 )
