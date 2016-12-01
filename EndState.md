@@ -3,8 +3,8 @@
 @startuml;
 BrandWebsites --> EnquiryRouter : All Interaction Types;
 EnquiryRouter --> MuleESB : All Interaction Types;
-MuleESB --> CloserFCL : Brochure Req;
-MuleESB --> CloserFCL : Customer Enq;
+EnquiryRouter --> CloserFCL : Brochure Req;
+EnquiryRouter --> CloserFCL : Customer Enq;
 MuleESB --> SalesCloud : Customers, Interactions and Bookings;
 SalesCloud --> MarketingCloudDataExtensions : Customer Data and Preferences;
 SalesCloud : Customer Data;
