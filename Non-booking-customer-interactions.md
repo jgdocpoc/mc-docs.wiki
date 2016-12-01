@@ -7,6 +7,8 @@ These interactions can include:
 * Entering a competition
 * Subscribing for a newsletter - this can take place as a discrete action, or by checking an opt-in option during any of the previous activities
 
+It is not currently possible to positively identify the customer as an existing contact at the point of interaction, so all interactions will result in a new contact being created.  Downstream de-duplication processes will merge the new contact and their interaction with an existing contact where appropriate.
+
 
 ## Will be Jan 2017
 
