@@ -27,6 +27,10 @@ deactivate SalesCloud;
 
 ##User edits details in new preference center
 
+As part of Amicus's scope of work, they will deliver a new, custom preference center which will allow the update of preferences directly to the data extensions.  Those updates will be replicated to Sales Cloud via the Marketing Cloud connector.
+
+There is no customisation of Sales Cloud necessary to achieve this, but the updates via the connector will invoke downstream processes.
+
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 actor EmailRecipient;
