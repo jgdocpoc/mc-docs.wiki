@@ -1,26 +1,26 @@
 
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
-BrandWebsites --> EnquiryRouter : Enquiries, Competition Entries;
-EnquiryRouter --> MuleESB : Enquiries, Competition Entries;
+BrandWebsites --> EnquiryRouter : All interaction types;
+EnquiryRouter --> MuleESB;
 MuleESB --> CloserFCL : Brochure Req;
 MuleESB --> CloserFCL : Customer Enq;
-MuleESB --> SalesCloud : Customers & Bookings;
-SalesCloud --> MarketingCloudDataExtensions : Customer Data & Preferences;
+MuleESB --> SalesCloud : Customers, Interactions and Bookings;
+SalesCloud --> MarketingCloudDataExtensions : Customer Data and Preferences;
 SalesCloud : Customer Data;
 SalesCloud : Customer Booking Data;
 SalesCloud : Customer Preferences;
-SalesCloud : Sundry Customer Activities;
+SalesCloud : Customer Interaction History;
 MarketingCloudDataExtensions --> [*];
 SalesCloud --> RegionalMarketing : Customer Enq;
 SalesCloud --> RegionalMarketing : Brochure Req;
-OnlineBookings --> Starship : Passengers & Bookings;
-Starship -> MuleESB: All Passengers And Bookings;
+OnlineBookings --> Starship : Passengers and Bookings;
+Starship -> MuleESB: All Passengers and Bookings;
 Starship : Bookings;
-PreferenceCenter --> MarketingCloudDataExtensions : Customer Data & Preference Updates;
-MarketingCloudDataExtensions --> SalesCloud : Customer Data & Preference Updates;
+PreferenceCenter --> MarketingCloudDataExtensions : Customer Data and Preference Updates;
+MarketingCloudDataExtensions --> SalesCloud : Customer Data and Preference Updates;
 MarketingCloudDataExtensions --> UnsubscribeFTP : Unhandled Unsubscribes;
 UnsubscribeFTP --> MuleESB : Unhandled Unsubscribes;
-AdhocCampaigns --> SalesCloud : Newsletter Subs, Competition Entries;
+AdhocCampaigns --> SalesCloud : New Customers and Interactions;
 @enduml
 )
