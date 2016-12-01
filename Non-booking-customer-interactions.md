@@ -42,7 +42,7 @@ state SalesForce {;
   SalesForceCustomerInteraction --> CustomerInteraction : Standard API;  
   CustomerInteraction --> Contact;  
   CustomerInteraction --> CampaignEntry;
-    CustomerInteraction : trigger decomposes transient entity;
+    CustomerInteraction : trigger decomposes and replicates transient entity;
 };
 @enduml
 )
@@ -85,6 +85,7 @@ state SalesForce {;
   CustomerInteraction --> CampaignEntry;
   CustomerInteraction --> Order;
   CustomerInteraction --> Activity;
+    CustomerInteraction : trigger decomposes and replicates transient entity;
 };
 @enduml
 )
