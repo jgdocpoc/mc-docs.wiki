@@ -67,6 +67,8 @@ deactivate SalesCloud;
 
 ##User unsubscribes from legacy lists
 
+Emails sent from the legacy lists may receive unsubscribe requests after we have migrated to data extensions.  In those cases, the unsubscribes need to be replicated to Sales Cloud and the data extensions in Marketing Cloud.  This is achieved by including them in the FTP unsubscribes file described above.  This is standard functionality provided by Amicus.
+
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
 actor EmailRecipient;
@@ -82,6 +84,8 @@ FTPFile ->> FTPUnsubscribes;
 )
 
 ## User unsubscribes by "Unsubscribe" email
+
+An email recipient may reply to an email with a subject line of "Unsubscribe".  This unsubscribes them in Marketing Cloud but due to a limitation in the Marketing Cloud connector, the change is not replicated back to Sales Cloud.  Including them in the FTP unsubscribes file described above is how this gap is closed.  This is standard functionality provided by Amicus.
 
 ![Alt text](http://g.gravizo.com/svg?
 @startuml;
