@@ -7,14 +7,50 @@ These interactions can include:
 * Entering a competition
 * Subscribing for a newsletter - this can take place as a discrete action, or by checking an opt-in option during any of the previous activities
 
-It is not currently possible to positively identify the customer as an existing contact at the point of interaction, so all interactions will result in a new contact being created.  Downstream de-duplication processes will merge the new contact and their interaction with an existing contact where appropriate.
+It is not currently possible to positively identify the customer as an existing contact at the point of interaction, so all interactions will result in a new contact being created.  Downstream de-duplication processes will merge the new contact and their interaction with an existing contact where appropriate.  The contact merge process is covered here: [Sales Cloud contact merge](https://github.com/peak-adventure-travel/marketing-cloud-documentation/wiki/Sales-Cloud-contact-merge)
 
-
-## Will be Jan 2017
+## Jan 2017
 
 The initial focus is on capturing:
-* Newsletter subscriptions from all sources
-* Competition entries
+* Adding fully integrated competition entries from brand websites
+
+![Create Competition Entry](http://g.gravizo.com/svg?
+@startuml
+[*] --> BrandWebsites;
+state BrandWebsites {;
+  EnquiryForm --> EnquiryRouter;
+  CompetitionEntryForm --> EnquiryRouter;
+  NewsletterSubscription --> EnquiryRouter;
+EnquiryRouter --> ActiveMQ;
+};
+state AdHocCampaigns {;
+  OffsiteDataEntry --> CSVFile;
+  CSVFile --> SalesforceImportTools : Manual Mapping;
+};
+state SalesforceImportTools {;
+};
+state ActiveMQ {;
+};
+state MuleESB {;
+  ActiveMQ -> WebInteraction;
+  WebInteraction -> CanonicalContact : Transform;
+    WebInteraction : json;
+  CanonicalContact -> SalesForceCustomerInteraction : Transform;
+};
+state SalesForce {;
+  SalesforceImportTools --> CustomerInteraction : Manual Upload;
+  SalesForceCustomerInteraction --> CustomerInteraction : Standard API;  
+  CustomerInteraction --> Contact;  
+  CustomerInteraction --> CampaignEntry;
+    CustomerInteraction : trigger decomposes and replicates transient entity;
+};
+@enduml
+)
+
+## Phase 2
+
+The initial focus is on capturing:
+* Adding fully integrated competition entries from brand websites
 
 ![Create Competition Entry](http://g.gravizo.com/svg?
 @startuml
