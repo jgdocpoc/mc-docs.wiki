@@ -50,8 +50,9 @@ state SalesForce {;
 
 ## Phase 2
 
-The initial focus is on capturing:
-* Adding fully integrated competition entries from brand websites
+Phase 2 adds:
+* Fully integrated competition entries from brand websites
+* The capability to capture other interactions both from brand websites and manual uploads
 
 ![Create Competition Entry](http://g.gravizo.com/svg?
 @startuml
