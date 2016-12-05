@@ -12,7 +12,8 @@ It is not currently possible to positively identify the customer as an existing 
 ## Jan 2017
 
 The initial focus is on capturing:
-* Adding fully integrated competition entries from brand websites
+* Subscriptions from several different sources
+* Manual uploads of competition entries
 
 ![Create Competition Entry](http://g.gravizo.com/svg?
 @startuml
