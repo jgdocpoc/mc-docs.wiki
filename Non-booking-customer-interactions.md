@@ -122,7 +122,7 @@ state SalesForce {;
   SalesforceImportTools --> CustomerInteraction : Manual Upload;
   SalesForceCustomerInteraction --> CustomerInteraction : Standard API;
   CustomerInteraction --> CustomerInteractionInterpreter;  
-  CustomerInteractionInterpreter
+  CustomerInteractionInterpreter;
     CustomerInteractionInterpreter : trigger decomposes and replicates transient entity;
   CustomerInteractionInterpreter --> Contact;  
   CustomerInteractionInterpreter --> CampaignEntry;
