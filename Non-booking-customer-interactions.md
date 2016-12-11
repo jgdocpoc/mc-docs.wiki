@@ -121,11 +121,15 @@ state MuleESB {;
 state SalesForce {;
   SalesforceImportTools --> CustomerInteraction : Manual Upload;
   SalesForceCustomerInteraction --> CustomerInteraction : Standard API;
-  CustomerInteraction --> Contact;  
-  CustomerInteraction --> CampaignEntry;
-  CustomerInteraction --> Order;
-  CustomerInteraction --> Activity;
-    CustomerInteraction : trigger decomposes and replicates transient entity;
+  CustomerInteraction --> CustomerInteractionInterpreter;  
+  
+  CustomerInteractionInterpreter
+    CustomerInteractionInterpreter : trigger decomposes and replicates transient entity;
+
+  CustomerInteractionInterpreter --> Contact;  
+  CustomerInteractionInterpreter --> CampaignEntry;
+  CustomerInteractionInterpreter --> Order;
+  CustomerInteractionInterpreter --> Activity;
 };
 @enduml
 )
