@@ -91,7 +91,7 @@ state SalesForce {;
 
 The final state differs from the initial state in two significant ways:
 * The capture of more types of interactions is possible
-* Multiple interactions should be captured as a unit.  More documentation on this matter to come...
+* Multiple interactions should be captured as a unit.  This is achieved by the logic encapsulated in the "CustomerInteractionIntrepreter" represented on this diagram.  The details of the CustomerInteractionInterpreter are described below.
 
 ![Create Competition Entry](http://g.gravizo.com/svg?
 @startuml
@@ -124,9 +124,20 @@ state SalesForce {;
   CustomerInteraction --> CustomerInteractionInterpreter;  
     CustomerInteractionInterpreter : trigger decomposes and replicates transient entity;
   CustomerInteractionInterpreter --> Contact;  
-  CustomerInteractionInterpreter --> CampaignEntry;
+  CustomerInteractionInterpreter --> CampaignMember;
   CustomerInteractionInterpreter --> Order;
   CustomerInteractionInterpreter --> Activity;
 };
+@enduml
+)
+
+## Customer Interaction Interpreter
+The CustomerInteraction object is a transient object whose only purpose is to allow a single point of entry for manual uploads.  On creation of a CustomerInteraction object, a trigger fires which will interpret and decompose the newly created object, creating a new Contact object if necessary, and other objects to represent the interaction, for example, CampaignMember, Order and associated OrderItem, ActivityHistory, products added to a shortlist and so on.
+
+It is important that several of these items can be submitted as a unit and only one contact is created.  This will be achieved by the submitting system providing a correlation identifier to unify the various interactions as belonging to one contact.
+
+![Create Competition Entry](http://g.gravizo.com/svg?
+@startuml
+(*) --> "CustomerInteraction";
 @enduml
 )
