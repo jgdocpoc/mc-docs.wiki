@@ -3,7 +3,8 @@
 @startuml;
 (*) --> CustomerInteraction;
 if "Matching correlation id exists" then;
-  [true] if "Matching records have contact ID" then;
+  -left-> [true] "Look for contact ID";
+  if "Matching records have contact ID" then;
     -->[true] "Get contact ID";
     --> "Resolve if merged";
   else;
