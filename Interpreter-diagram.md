@@ -1,5 +1,13 @@
+![Customer Interaction Interpreter Jan 2017](http://g.gravizo.com/svg?
+@startuml;
+(*) --> "CustomerInteraction object created";
+--> "Create contact";
+--> "Create interaction objects";
+@enduml;
+)
 
-![Customer Interaction Interpreter](http://g.gravizo.com/svg?
+
+![Customer Interaction Interpreter End State](http://g.gravizo.com/svg?
 @startuml;
 (*) --> "CustomerInteraction object created";
 --> "Search for correlation id in existing records";
