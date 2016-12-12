@@ -138,11 +138,19 @@ It is important that several of these items can be submitted as a unit and only 
 
 ![Customer Interaction Interpreter](http://g.gravizo.com/svg?
 @startuml;
-(*) --> CustomerInteraction;
+(*) --> "CustomerInteraction object created";
+--> "Search for correlation id in existing records";
 if "Matching correlation id exists" then;
-  -->[true] "Some Activity";
+  -left-> [true] "Look for contact ID in matching records";
+  if "Contact ID found" then;
+    -->[true] "Resolve contact ID if merged";
+  else;
+    -right->[false] "Create contact";
+  endif;
 else;
-  -->[false] "Something Else";
+  -->[false] "Create contact";
 endif;
+"Create contact" --> "Create interaction objects";
+"Resolve contact ID if merged" --> "Create interaction objects";
 @enduml;
 )
