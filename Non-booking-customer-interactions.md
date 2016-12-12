@@ -137,6 +137,9 @@ The CustomerInteraction object is a transient object whose only purpose is to al
 It is important that several of these items can be submitted as a unit and only one contact is created.  This will be achieved by the submitting system providing a correlation identifier to unify the various interactions as belonging to one contact.
 
 ### Jan 2017
+
+The initial does not support saving several interactions as a unit.  This is unnecessary as the primary goal here is to support manual uploads which will not contain multiple interactions for the one contact.
+
 ![Customer Interaction Interpreter Jan 2017](http://g.gravizo.com/svg?
 @startuml;
 (*) --> "CustomerInteraction object created";
@@ -146,6 +149,9 @@ It is important that several of these items can be submitted as a unit and only 
 )
 
 ### End state
+
+The desired end state uses an externally created correlation ID to unify interactions under the one contact.
+
 ![Customer Interaction Interpreter](http://g.gravizo.com/svg?
 @startuml;
 (*) --> "CustomerInteraction object created";
