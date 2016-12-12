@@ -3,9 +3,13 @@
 @startuml;
 (*) --> CustomerInteraction;
 if "Matching correlation id exists" then;
-  -->[true] "Some Activity";
+  if "Matching records have contact ID" then
+    -->[true] "Do something";
+  else;
+    -->[false] "Create contact";
+  endif;
 else;
-  -->[false] "Something Else";
+  -->[false] "Create Contact";
 endif;
 @enduml;
 )
