@@ -138,6 +138,6 @@ It is important that several of these items can be submitted as a unit and only 
 
 ![Customer Interaction Interpreter](http://g.gravizo.com/svg?
 @startuml;
-(*) --> "CustomerInteraction";
+(*) --> CustomerInteraction;
 @enduml;
 )
