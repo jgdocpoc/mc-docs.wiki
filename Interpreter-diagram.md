@@ -2,6 +2,7 @@
 ![Customer Interaction Interpreter](http://g.gravizo.com/svg?
 @startuml;
 (*) --> CustomerInteraction;
+--> "Search for correlation id in existing records";
 if "Matching correlation id exists" then;
   -left-> [true] "Look for contact ID in matching records";
   if "Contact ID found" then;
