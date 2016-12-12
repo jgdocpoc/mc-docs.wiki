@@ -139,5 +139,10 @@ It is important that several of these items can be submitted as a unit and only 
 ![Customer Interaction Interpreter](http://g.gravizo.com/svg?
 @startuml;
 (*) --> CustomerInteraction;
+if "Matching correlation id exists" then;
+  -->[true] "Some Activity";
+else;
+  -->[false] "Something Else";
+endif;
 @enduml;
 )
