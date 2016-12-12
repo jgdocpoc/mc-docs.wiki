@@ -4,7 +4,7 @@
 (*) --> CustomerInteraction;
 if "Matching correlation id exists" then;
   if "Matching records have contact ID" then;
-    -->[true] "Do something";
+    -->[true] "Get contact ID";
   else;
     -->[false] "Create contact";
   endif;
