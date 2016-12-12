@@ -136,6 +136,16 @@ The CustomerInteraction object is a transient object whose only purpose is to al
 
 It is important that several of these items can be submitted as a unit and only one contact is created.  This will be achieved by the submitting system providing a correlation identifier to unify the various interactions as belonging to one contact.
 
+### Jan 2017
+![Customer Interaction Interpreter Jan 2017](http://g.gravizo.com/svg?
+@startuml;
+(*) --> "CustomerInteraction object created";
+--> "Create contact";
+--> "Create interaction objects";
+@enduml;
+)
+
+### End state
 ![Customer Interaction Interpreter](http://g.gravizo.com/svg?
 @startuml;
 (*) --> "CustomerInteraction object created";
