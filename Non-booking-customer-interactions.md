@@ -141,11 +141,11 @@ It is important that several of these items can be submitted as a unit and only 
 (*) --> "CustomerInteraction object created";
 --> "Search for correlation id in existing records";
 if "Matching correlation id exists" then;
-  -left-> [true] "Look for contact ID in matching records";
+  -right-> [true] "Look for contact ID in matching records";
   if "Contact ID found" then;
     -->[true] "Resolve contact ID if merged";
   else;
-    -right->[false] "Create contact";
+    -left->[false] "Create contact";
   endif;
 else;
   -->[false] "Create contact";
