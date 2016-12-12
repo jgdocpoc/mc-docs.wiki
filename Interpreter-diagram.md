@@ -13,5 +13,6 @@ else;
   -->[false] "Create contact";
 endif;
 "Create contact" --> "Create interaction objects";
+"Resolve if merged" --> "Create interaction objects";
 @enduml;
 )
