@@ -11,5 +11,7 @@ if "Matching correlation id exists" then;
 else;
   -->[false] "Create contact";
 endif;
+"Create contact" --> "Create interaction objects";
+"Get contact ID" --> "Create interaction objects";
 @enduml;
 )
