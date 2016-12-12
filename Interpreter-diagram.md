@@ -4,7 +4,7 @@
 (*) --> CustomerInteraction;
 if "Matching correlation id exists" then;
   -left-> [true] "Look for contact ID in matching records";
-  if "Matching records have contact ID" then;
+  if "Contact ID found" then;
     -->[true] "Get contact ID";
     --> "Resolve contact ID if merged";
   else;
