@@ -7,7 +7,7 @@ if "Matching correlation id exists" then;
     -->[true] "Get contact ID";
     --> "Resolve if merged";
   else;
-    -->[false] "Create contact";
+    -right->[false] "Create contact";
   endif;
 else;
   -->[false] "Create contact";
